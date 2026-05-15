@@ -1,0 +1,82 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Install the latest PowerShell for new features and improvements! https://aka.ms/PSWindows
+
+PS C:\Users\hp> ssh -i "D:\MicroProjects\vm1_key.pem" azureuser@40.81.231.167
+Bad permissions. Try removing permissions for user: NT AUTHORITY\\Authenticated Users (S-1-5-11) on file D:/MicroProjects/vm1_key.pem.
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@         WARNING: UNPROTECTED PRIVATE KEY FILE!          @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+Permissions for 'D:\\MicroProjects\\vm1_key.pem' are too open.
+It is required that your private key files are NOT accessible by others.
+This private key will be ignored.
+Load key "D:\\MicroProjects\\vm1_key.pem": bad permissions
+azureuser@40.81.231.167: Permission denied (publickey).
+PS C:\Users\hp> chmod 400 vm1_key.pem
+chmod : The term 'chmod' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a
+path was included, verify that the path is correct and try again.
+At line:1 char:1
++ chmod 400 vm1_key.pem
++ ~~~~~
+    + CategoryInfo          : ObjectNotFound: (chmod:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\hp> icacls "D:\MicroProjects\vm1_key.pem" /inheritance:r
+processed file: D:\MicroProjects\vm1_key.pem
+Successfully processed 1 files; Failed processing 0 files
+PS C:\Users\hp> icacls "D:\MicroProjects\vm1_key.pem" /remove "Authenticated Users"
+processed file: D:\MicroProjects\vm1_key.pem
+Successfully processed 1 files; Failed processing 0 files
+PS C:\Users\hp> icacls "D:\MicroProjects\vm1_key.pem" /grant:r "$($env:USERNAME):(R)"
+processed file: D:\MicroProjects\vm1_key.pem
+Successfully processed 1 files; Failed processing 0 files
+PS C:\Users\hp> ssh -i "D:\MicroProjects\vm1_key.pem" azureuser@40.81.231.167
+Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.17.0-1013-azure x86_64)
+
+
+
+
+
+
+
+
+
+
+
+
+
+Microsoft Windows [Version 10.0.26200.8457]
+(c) Microsoft Corporation. All rights reserved.
+
+D:\MicroProjects>ssh -i "D:\MicroProjects\master_key.pem" azureuser@40.81.231.167
+The authenticity of host '40.81.231.167 (40.81.231.167)' can't be established.
+ED25519 key fingerprint is SHA256:HsLGadzgE+2L27n3cjw74s8ryqxZe5ghUUYY0Nfl4B0.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '40.81.231.167' (ED25519) to the list of known hosts.
+azureuser@40.81.231.167: Permission denied (publickey).
+
+D:\MicroProjects>ssh -i vm1_key.pem azureuser@40.81.231.167
+Bad permissions. Try removing permissions for user: NT AUTHORITY\\Authenticated Users (S-1-5-11) on file D:/MicroProjects/vm1_key.pem.
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@         WARNING: UNPROTECTED PRIVATE KEY FILE!          @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+Permissions for 'vm1_key.pem' are too open.
+It is required that your private key files are NOT accessible by others.
+
+
+
+
+
+
+
+
+
+
+[10:49 pm, 23/04/2026] Dwij_Chaudhari: slave1 password : Masterslave1@123
+[10:54 pm, 23/04/2026] Dwij_Chaudhari: slave2 password : Masterslave2@123
+[11:52 pm, 23/04/2026] Dwij_Chaudhari: http://20.193.144.141:9870/dfshealth.html#tab-overview
+[11:59 pm, 23/04/2026] Dwij_Chaudhari: http://20.193.144.141:9870
+[12:22 am, 24/04/2026] Dwij_Chaudhari: http://20.193.144.141:5000
+[12:38 am, 24/04/2026] Dwij_Chaudhari: ssh -i "D:\MicroProjects\master_key.pem" azureuser@20.193.144.141

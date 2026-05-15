@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Food Delivery Chatbot</title>
+
+  <style>
+    body{
+      font-family: Arial;
+      background:#f2f2f2;
+      display:flex;
+      justify-content:center;
+      margin-top:50px;
+    }
+
+    .chatbox{
+      width:350px;
+      background:white;
+      padding:15px;
+      border-radius:10px;
+      box-shadow:0 0 10px gray;
+    }
+
+    #chat{
+      height:300px;
+      border:1px solid gray;
+      padding:10px;
+      overflow-y:auto;
+      margin-bottom:10px;
+    }
+
+    input{
+      width:70%;
+      padding:8px;
+    }
+
+    button{
+      padding:8px 12px;
+      background:orange;
+      border:none;
+      color:white;
+      cursor:pointer;
+    }
+
+    .user{
+      color:blue;
+      margin:5px 0;
+    }
+
+    .bot{
+      color:green;
+      margin:5px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="chatbox">
+  <h2 align="center">Food Delivery Chatbot</h2>
+
+  <div id="chat"></div>
+
+  <input type="text" id="msg" placeholder="Enter message">
+  <button onclick="reply()">Send</button>
+</div>
+
+<script>
+
+function reply(){
+
+  let input = document.getElementById("msg").value.toLowerCase();
+  let chat = document.getElementById("chat");
+
+  chat.innerHTML += "<div class='user'><b>You:</b> " + input + "</div>";
+
+  let ans = "Sorry, I don't understand.";
+
+  if(input.includes("hello") || input.includes("hi"))
+    ans = "Hello! Welcome to Food Delivery App.";
+
+  else if(input.includes("menu"))
+    ans = "We have Pizza, Burger and Pasta.";
+
+  else if(input.includes("pizza"))
+    ans = "Pizza price is Rs.250.";
+
+  else if(input.includes("burger"))
+    ans = "Burger price is Rs.120.";
+
+  else if(input.includes("order"))
+    ans = "Your order has been placed.";
+
+  else if(input.includes("bye"))
+    ans = "Thank you! Visit again.";
+
+    else if(input.includes("ok"))
+     ans = "Thank you!!!!";
+
+  chat.innerHTML += "<div class='bot'><b>Bot:</b> " + ans + "</div>";
+
+  document.getElementById("msg").value = "";
+}
+
+</script>
+
+</body>
+</html>
